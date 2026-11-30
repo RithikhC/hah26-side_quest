@@ -109,9 +109,14 @@
 
 <!-- 6 OUTPUT -->
 <div class="s">
-  <div class="k">05 · Demo — bilingual settlement</div>
-  <h1 style="font-size:34px">Approved → English + Arabic agreement, worker notice, sealed audit trail</h1>
-  <img class="shot" src="../docs/screenshots/07-settlement.png" style="height:520px;object-fit:cover;object-position:top" />
+  <div class="k">05 · Demo — two outputs after human approval</div>
+  <h1 style="font-size:32px">A summary the worker can understand, and a formal bilingual agreement to sign</h1>
+  <div class="grid" style="gap:18px;grid-template-columns:1.25fr 0.85fr">
+    <div><span class="tag t-teal">SIMPLE VIEW · FOR THE WORKER</span><img class="shot" src="simple-crop.png" style="margin-top:8px;height:420px;object-fit:contain;object-position:left top;background:#fff" />
+      <p style="font-size:14px">Plain English + Arabic: how much, how it’s paid, what it covers, and “you can say no”.</p></div>
+    <div><span class="tag t-gold">FORMAL AGREEMENT · TO SIGN</span><img class="shot" src="formal-crop.png" style="margin-top:8px;height:420px;object-fit:contain;object-position:left top;background:#fffdf8" />
+      <p style="font-size:14px">Bilingual, ID & establishment fields, “Arabic text prevails” clause, signatures; audit data kept separate.</p></div>
+  </div>
 </div>
 
 <!-- 7 AI COMPONENT -->
@@ -169,15 +174,23 @@
   <div style="display:grid;grid-template-columns:0.9fr 1.25fr;gap:34px;height:100%">
     <div style="display:flex;flex-direction:column;justify-content:center">
       <div class="k">Thank you · شكراً</div>
-      <h1 style="font-size:44px;margin-bottom:10px">AI proposes.<br/><span class="teal">Humans decide.</span></h1>
-      <p style="font-size:16px;margin:4px 0">Live demo: <b>rithikhc.github.io/hah26-side_quest</b><br/>Code: github.com/RithikhC/hah26-side_quest</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
-        <div class="card" style="padding:10px 14px"><b style="font-size:15px">Rithikh Chandran</b><p style="font-size:12.5px;margin:2px 0 0">Team lead · product & pitch</p></div>
-        <div class="card" style="padding:10px 14px"><b style="font-size:15px">Tejaswini Rammohan</b><p style="font-size:12.5px;margin:2px 0 0">ML & data</p></div>
-        <div class="card" style="padding:10px 14px"><b style="font-size:15px">Chrislyn Ann</b><p style="font-size:12.5px;margin:2px 0 0">Frontend & UX</p></div>
-        <div class="card" style="padding:10px 14px"><b style="font-size:15px">Hania Faizal</b><p style="font-size:12.5px;margin:2px 0 0">Legal research & testing</p></div>
+      <h1 style="font-size:38px;margin:6px 0 8px">AI proposes. <span class="teal">Humans decide.</span></h1>
+      <p style="font-size:14px;margin:2px 0">Live demo: <b>rithikhc.github.io/hah26-side_quest</b> · Code: github.com/RithikhC/hah26-side_quest</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+        <div class="card" style="padding:8px 12px"><b style="font-size:14px">Rithikh Chandran</b><p style="font-size:12px;margin:1px 0 0">Team lead · product & pitch</p></div>
+        <div class="card" style="padding:8px 12px"><b style="font-size:14px">Tejaswini Rammohan</b><p style="font-size:12px;margin:1px 0 0">ML & data</p></div>
+        <div class="card" style="padding:8px 12px"><b style="font-size:14px">Chrislyn Ann</b><p style="font-size:12px;margin:1px 0 0">Frontend & UX</p></div>
+        <div class="card" style="padding:8px 12px"><b style="font-size:14px">Hania Faizal</b><p style="font-size:12px;margin:1px 0 0">Legal research & testing</p></div>
       </div>
-      <p class="muted" style="font-size:12px;margin-top:14px">All people, employers and cases in the demo are fictional. Not an official MoHRE system.</p>
+      <div class="k" style="font-size:11px;margin-top:16px">Models we trained & data used</div>
+      <table style="font-size:11.5px;margin-top:4px">
+        <tr><th style="padding:4px;font-size:10px">Model</th><th style="padding:4px;font-size:10px">Trained on</th><th style="padding:4px;font-size:10px">Tested on</th></tr>
+        <tr><td style="padding:4px"><b>Claim classifier</b><br/>TF-IDF + logistic regression (7 labels, EN/AR)</td><td style="padding:4px">2,630 synthetic complaints</td><td style="padding:4px">870 held-out, unseen wordings</td></tr>
+        <tr><td style="padding:4px"><b>Dual-party settlement model</b><br/>2 logistic regressions, joint max-likelihood (Adam)</td><td style="padding:4px">4,800 synthetic cases</td><td style="padding:4px">1,200 held-out</td></tr>
+        <tr><td style="padding:4px"><b>Precedent search</b> (k-NN, k=25)</td><td style="padding:4px" colspan="2">lookup over 1,500 synthetic cases — no training</td></tr>
+        <tr><td style="padding:4px"><b>Rules, not trained</b></td><td style="padding:4px" colspan="2">labour-law engine · entity extraction · WPS anomaly check (robust z-score)</td></tr>
+      </table>
+      <p class="muted" style="font-size:11px;margin-top:6px">All trained from scratch in TypeScript by us (<span style="font-family:JetBrains Mono">npm run ml</span>). No pretrained models, no external datasets, no LLM inside the app. Datasets generated by ml/generate.ts [10]. Demo people & companies are fictional; not an official MoHRE system.</p>
     </div>
     <div style="font-size:11.5px;line-height:1.42;color:#334155">
       <div class="k" style="font-size:11px">References</div>

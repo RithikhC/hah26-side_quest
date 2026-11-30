@@ -17,7 +17,7 @@ export interface Decision {
   note: string;
   approvedAt: string;
   hash: string;
-  lines: { label: string; labelAr: string; statutory: number; offered: number; protected: boolean }[];
+  lines: { key?: string; label: string; labelAr: string; statutory: number; offered: number; protected: boolean }[];
   terms: string[];
   termsAr: string[];
 }

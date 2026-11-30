@@ -36,7 +36,7 @@ MizanAI is a mediator workstation with five steps:
 | **2. Entitlements** | A **deterministic** UAE Labour Law engine computes every line with its article and formula: Art. 22 wages, Art. 51 gratuity, Art. 43 notice, Art. 29 leave, Art. 19 overtime, Art. 13 ticket. A **jurisdiction gate** applies Art. 54 (≤ AED 50k goes to a MoHRE binding decision, > 50k to the Labour Court). WPS anomalies are detected month by month. | Engine; mediator can edit facts |
 | **3. Risk & precedents** | A **dual-party acceptance model** predicts P(worker accepts) × P(employer accepts). Each prediction comes with an exact explanation, a **k-NN precedent search** over past cases and an **escalation forecast** (days and expected recovery if talks fail). | AI |
 | **4. Decide** | **3 ranked options:** **A** full statutory payout · **B** balanced fast-track compromise (the AI picks the % that maximises the worker's risk- and time-adjusted value; earned wages are never discounted) · **C** structured WPS installments with a court-ready packet if one is missed. | **Human approves**; overrides need a written reason |
-| **5. Settlement** | A bilingual **English + Arabic** agreement draft, a plain-language notice to the worker, a downloadable audit record and a **SHA-256 seal**. | Generated only after approval |
+| **5. Settlement** | Two views: a **simple view** for the worker (how much, how it's paid, what it covers, "you can say no", in English + Arabic) and a **formal bilingual agreement** to sign (ID and establishment fields, "Arabic text prevails" clause, signature blocks). The audit record and **SHA-256 seal** are kept separate from the signed document. | Generated only after approval |
 
 ### What's new here
 1. **Zero AI math.** Learned models never produce an AED figure. Every number comes from tested, article-cited functions.
@@ -155,6 +155,16 @@ The trained models ship in `src/models/`, so `npm run ml` is optional.
 | **Assumption / illustrative** | daily wage = monthly ÷ 30; demo-case acceptance (19% / 65% / 34%); escalation times and recovery rates; everything on the Insights page (simulator parameters, not real UAE statistics) |
 
 The full register is also in the app under **Sources & numbers** (`src/data/sources.ts`).
+
+### Models we trained
+| Model | Trained on | Tested on |
+|---|---|---|
+| Claim classifier: TF-IDF + one-vs-rest logistic regression (7 labels, EN/AR) | 2,630 synthetic complaints | 870 held-out complaints with unseen wordings |
+| Dual-party settlement model: 2 logistic regressions, joint maximum likelihood (Adam) | 4,800 synthetic cases | 1,200 held-out cases |
+| Precedent search: k-NN, k=25 | no training (lookup over 1,500 synthetic cases) | — |
+| Not trained (rules): labour-law engine, entity extraction, WPS anomaly check | — | 20 unit tests |
+
+All models are trained from scratch in TypeScript by us (`npm run ml`). There are no pretrained models, no external datasets and no LLM inside the app.
 
 ### Datasets, models & libraries
 
