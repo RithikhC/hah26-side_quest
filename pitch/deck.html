@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>MizanAI UAE — Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #0f172a; background: #fff; }
+  .s { width: 1280px; height: 720px; padding: 56px 72px; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+  .s:last-child { page-break-after: auto; }
+  .k { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 2px; color: #0d9488; text-transform: uppercase; }
+  h1 { font-family: 'Space Grotesk'; font-size: 44px; line-height: 1.1; margin: 10px 0 18px; letter-spacing: -0.5px; }
+  h2 { font-family: 'Space Grotesk'; font-size: 22px; margin: 0 0 8px; }
+  p, li { font-size: 18px; line-height: 1.5; color: #334155; }
+  .muted { color: #64748b; }
+  .grid { display: grid; gap: 22px; }
+  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { border: 1px solid #e4e8f0; border-radius: 16px; padding: 20px 22px; background: #fff; box-shadow: 0 1px 3px rgba(15,23,42,.05); }
+  .card p { font-size: 15px; margin: 6px 0 0; }
+  .big { font-family: 'Space Grotesk'; font-size: 46px; font-weight: 700; }
+  .teal { color: #0d9488; } .gold { color: #b7791f; } .red { color: #e11d48; } .violet { color: #7c3aed; } .green { color: #16a34a; }
+  .foot { position: absolute; bottom: 22px; left: 72px; right: 72px; display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; }
+  .shot { border: 1px solid #e4e8f0; border-radius: 12px; box-shadow: 0 12px 40px -16px rgba(15,23,42,.25); width: 100%; display: block; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; letter-spacing: .5px; }
+  .t-teal { background: rgba(13,148,136,.1); color: #0d9488; } .t-violet { background: rgba(124,58,237,.1); color: #7c3aed; } .t-gold { background: rgba(217,119,6,.12); color: #a16207; }
+  .bar { height: 10px; background: #eef1f6; border-radius: 99px; overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 99px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; } td, th { padding: 9px 8px; border-bottom: 1px solid #e4e8f0; text-align: left; } th { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+  .ar { font-family: 'IBM Plex Sans Arabic'; direction: rtl; }
+  ul { margin: 8px 0; padding-left: 22px; } li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<!-- 1 TITLE -->
+<div class="s" style="display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#ffffff 55%,rgba(13,148,136,.07));">
+  <div class="k">Hack After Hours 2026 · Track 04 · Future of Work</div>
+  <div style="display:flex;align-items:center;gap:22px;margin-top:18px">
+    <svg width="96" height="96" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#fff" stroke="#e4e8f0"/><path d="M32 13v38M20 51h24M14 22h36M14 22l-6 13h12zM50 22l-6 13h12z" stroke="#0d9488" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="13" r="3.2" fill="#b7791f"/></svg>
+    <div><div style="font-family:'Space Grotesk';font-size:84px;font-weight:700;letter-spacing:-2px;line-height:1">Mizan<span class="teal">AI</span> <span class="gold" style="font-size:40px">UAE</span></div>
+    <div class="ar" style="font-size:28px;color:#64748b;text-align:left">ميزان · الوساطة العمالية</div></div>
+  </div>
+  <p style="font-size:28px;max-width:960px;margin-top:30px;color:#0f172a">The AI copilot that <b>calculates, predicts and proposes</b> labour-dispute settlements — <b class="teal">and lets a human decide.</b></p>
+  <p class="muted">Live demo: <b>rithikhc.github.io/hah26-side_quest</b> · Repo: github.com/RithikhC/hah26-side_quest</p>
+</div>
+
+<!-- 2 PROBLEM -->
+<div class="s">
+  <div class="k">01 · The problem</div>
+  <h1>185,793 workplace disputes. 14 days each. Calculated by hand.</h1>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card"><div class="big red">14 days</div><p>Conciliation window per complaint — specialists read contracts and 12 months of WPS payroll manually.</p></div>
+    <div class="card"><div class="big gold">By hand</div><p>Gratuity (Art. 51), notice (Art. 43), leave (Art. 29) and wage arrears computed with spreadsheets — slow and error-prone.</p></div>
+    <div class="card"><div class="big violet">No data</div><p>Compromises negotiated by intuition. Nobody knows which offers actually settle — so cases escalate to court.</p></div>
+  </div>
+  <div class="card" style="margin-top:24px;border-color:rgba(13,148,136,.4);background:rgba(13,148,136,.04)">
+    <h2>Why now</h2>
+    <p style="font-size:17px">MoHRE has opened a public consultation asking whether <b>AI should calculate entitlements and propose amicable settlements reviewed by human specialists</b>. The gap: manual processing is too slow — and unchecked AI rulings are too risky.</p>
+  </div>
+  <div class="foot"><span>Figures as stated in our problem brief (MoHRE, H1 2026)</span><span>MizanAI UAE</span></div>
+</div>
+
+<!-- 3 SOLUTION -->
+<div class="s">
+  <div class="k">02 · The solution</div>
+  <h1>AI does the reading, the maths checks and the forecasting.<br/><span class="teal">A human makes every decision.</span></h1>
+  <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px">
+    <div class="card"><span class="tag t-violet">AI</span><h2 style="margin-top:10px">1 · Intake</h2><p>Classifies EN/AR complaints, extracts facts, reconciles with contract & WPS, flags unclaimed rights.</p></div>
+    <div class="card"><span class="tag t-teal">ENGINE</span><h2 style="margin-top:10px">2 · Entitlements</h2><p>Deterministic Decree-Law 33/2021 engine. Every dirham cites its article. Art. 54 gate: ≤ 50k MoHRE / &gt; 50k Court.</p></div>
+    <div class="card"><span class="tag t-violet">AI</span><h2 style="margin-top:10px">3 · Predict</h2><p>Dual-party acceptance model, explainable drivers, precedent search, escalation forecast.</p></div>
+    <div class="card"><span class="tag t-gold">HUMAN</span><h2 style="margin-top:10px">4 · Decide</h2><p>3 ranked options A/B/C. Mediator picks, tunes, justifies overrides, approves.</p></div>
+    <div class="card"><span class="tag t-gold">OUTPUT</span><h2 style="margin-top:10px">5 · Settle</h2><p>Bilingual English/Arabic agreement, worker notice, SHA-256-sealed audit trail.</p></div>
+  </div>
+  <img class="shot" src="../docs/screenshots/01-queue.png" style="margin-top:22px;height:250px;object-fit:cover;object-position:top" />
+</div>
+
+<!-- 4 DEMO: intake + entitlements -->
+<div class="s">
+  <div class="k">03 · Demo — intake & entitlements</div>
+  <h1 style="font-size:34px">From free text to an article-by-article calculation in seconds</h1>
+  <div class="grid g2" style="margin-top:10px">
+    <div><img class="shot" src="../docs/screenshots/02-intake.png" /><p style="font-size:14px">Entities (gold) + classifier evidence words (violet). Claims reconciled against the official record. <b>Worker-protection alert</b> surfaces rights the worker forgot.</p></div>
+    <div><img class="shot" src="../docs/screenshots/03-entitlements.png" /><p style="font-size:14px">AED 39,226 computed line by line with Art. 22/51/43/29/19 formulas. WPS anomaly strip. Earned wages marked <b>Protected</b>.</p></div>
+  </div>
+</div>
+
+<!-- 5 DEMO: decide -->
+<div class="s">
+  <div class="k">04 · Demo — prediction & the human decision</div>
+  <h1 style="font-size:34px">Demanding 100% settles 19% of the time. The AI finds a better deal.</h1>
+  <div class="grid" style="grid-template-columns:1.45fr 1fr;margin-top:6px">
+    <img class="shot" src="../docs/screenshots/06-decide.png" />
+    <div>
+      <table>
+        <tr><th>Option</th><th>Payout</th><th>Accept</th><th>Cash</th></tr>
+        <tr><td><b>A</b> Full statutory</td><td>39,227</td><td class="red"><b>19%</b></td><td>7 d</td></tr>
+        <tr style="background:rgba(13,148,136,.06)"><td><b>B</b> Fast-track ★</td><td>33,765</td><td class="green"><b>65%</b></td><td>7 d</td></tr>
+        <tr><td><b>C</b> Installments</td><td>39,227</td><td><b>34%</b></td><td>~112 d</td></tr>
+      </table>
+      <p style="font-size:15px;margin-top:16px">If talks fail: <b>~74 days</b> to a MoHRE decision and only <b>~65% recovery</b>. Option B maximises the worker’s risk- and time-adjusted value — while unpaid wages stay at <b>100%</b>.</p>
+      <p style="font-size:15px">The mediator must tick “this decision is mine”, and any override needs a written reason.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 6 OUTPUT -->
+<div class="s">
+  <div class="k">05 · Demo — bilingual settlement</div>
+  <h1 style="font-size:34px">Approved → English + Arabic agreement, worker notice, sealed audit trail</h1>
+  <img class="shot" src="../docs/screenshots/07-settlement.png" style="height:520px;object-fit:cover;object-position:top" />
+</div>
+
+<!-- 7 AI COMPONENT -->
+<div class="s">
+  <div class="k">06 · AI / data component — central, not cosmetic</div>
+  <h1 style="font-size:36px">Four learned components + one rule that never bends</h1>
+  <div class="grid g2" style="margin-top:8px">
+    <div class="card"><span class="tag t-violet">PREDICT</span><h2 style="margin-top:8px">Dual-party settlement model</h2><p>P(settle) = P(worker accepts) × P(employer accepts) — two logistic models trained jointly (Adam). Learns that “more money” helps one side and hurts the other.</p></div>
+    <div class="card"><span class="tag t-violet">CLASSIFY</span><h2 style="margin-top:8px">Claim-type classifier (EN + AR)</h2><p>TF-IDF uni/bi-grams + Arabic normalisation → one-vs-rest logistic regression, 7 claim types, word-level explanations.</p></div>
+    <div class="card"><span class="tag t-violet">DETECT · RECOMMEND</span><h2 style="margin-top:8px">WPS anomalies + k-NN precedents</h2><p>Robust z-score on payroll; 25 nearest past cases drive the escalation forecast (days & recovery).</p></div>
+    <div class="card" style="border-color:rgba(13,148,136,.45)"><span class="tag t-teal">ZERO AI MATH</span><h2 style="margin-top:8px">Deterministic legal engine</h2><p>No model ever outputs an AED figure. Every number is a tested pure function citing its article.</p></div>
+  </div>
+  <p class="muted" style="font-size:14px;margin-top:14px">All inference runs in the browser — no complaint text leaves the device, no API keys.</p>
+</div>
+
+<!-- 8 RESULTS -->
+<div class="s">
+  <div class="k">07 · How we tested it</div>
+  <h1 style="font-size:36px">Measured on held-out data, against baselines</h1>
+  <div class="grid g4" style="margin-top:10px">
+    <div class="card"><div class="big teal">0.814</div><p>Settlement AUC<br/><span class="muted">single LR: 0.723</span></p></div>
+    <div class="card"><div class="big green">73.4%</div><p>Settlement accuracy<br/><span class="muted">rule-of-thumb 56.8%</span></p></div>
+    <div class="card"><div class="big violet">0.797</div><p>Claim micro-F1<br/><span class="muted">on unseen wordings</span></p></div>
+    <div class="card"><div class="big gold">20 / 20</div><p>Legal unit tests<br/><span class="muted">hand-calculated cases</span></p></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><h2>Fair across groups</h2><p>AUC 0.81 for salaries &lt; AED 3k, 0.81 for 3–8k, 0.81 for &gt; 8k. Nationality, gender and religion are never features.</p></div>
+    <div class="card"><h2>Honest limits</h2><p>Trained on a documented synthetic simulator (6,000 outcomes, 3,500 complaints) because real files are confidential. Arabic F1 0.52 — mitigated by mediator confirmation; first pilot step is retraining on anonymised MoHRE data.</p></div>
+  </div>
+</div>
+
+<!-- 9 IMPACT -->
+<div class="s">
+  <div class="k">08 · Impact & feasibility</div>
+  <h1 style="font-size:36px">Faster cash for workers. Hours back for specialists.</h1>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><div class="big teal">~217k</div><p>specialist hours saved per half-year<br/><span class="muted">185,793 cases × 70 min saved (assumption)</span></p></div>
+    <div class="card"><div class="big gold">7 vs 74</div><p>days to cash: amicable settlement vs. escalation (demo case)</p></div>
+    <div class="card"><div class="big violet">0 AED</div><p>infrastructure cost to pilot — static web app, in-browser AI, no servers</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><h2>Guardrails that protect workers</h2><ul><li>Earned wages can never be discounted</li><li>Compromise floor 80% unless justified in writing</li><li>Unclaimed entitlements surfaced automatically</li></ul></div>
+    <div class="card"><h2>Roadmap</h2><ul><li>Pilot in one MoHRE service centre on anonymised files</li><li>Live WPS + contract registry APIs</li><li>Worker self-check in Urdu, Hindi, Malayalam, Tagalog, Bengali</li><li>Employer early-warning from WPS anomalies</li></ul></div>
+  </div>
+</div>
+
+<!-- 10 CLOSE -->
+<div class="s" style="display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#ffffff 55%,rgba(13,148,136,.07));">
+  <div class="k">MizanAI UAE</div>
+  <h1 style="font-size:56px">AI proposes.<br/><span class="teal">Humans decide.</span><br/>Workers get paid faster.</h1>
+  <p style="font-size:22px">Try it: <b>rithikhc.github.io/hah26-side_quest</b> → open case <b>MZ-2026-04172</b></p>
+  <p class="muted">Team: <i>add names & roles</i> · All demo data is synthetic · Not an official MoHRE system</p>
+</div>
+
+</body>
+</html>

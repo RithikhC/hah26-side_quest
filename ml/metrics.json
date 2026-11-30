@@ -1,0 +1,265 @@
+{
+  "generated": "2026-11-30",
+  "claim_classifier": {
+    "train_docs": 2630,
+    "test_docs": 870,
+    "vocab_size": 1943,
+    "micro_precision": 0.94,
+    "micro_recall": 0.691,
+    "micro_f1": 0.797,
+    "macro_f1": 0.767,
+    "exact_match": 0.51,
+    "f1_english": 0.847,
+    "f1_arabic": 0.524,
+    "per_label": {
+      "unpaid_wages": {
+        "precision": 0.899,
+        "recall": 0.618,
+        "f1": 0.733,
+        "support": 432
+      },
+      "gratuity": {
+        "precision": 1,
+        "recall": 0.984,
+        "f1": 0.992,
+        "support": 315
+      },
+      "notice_pay": {
+        "precision": 0.888,
+        "recall": 0.532,
+        "f1": 0.665,
+        "support": 269
+      },
+      "leave_encashment": {
+        "precision": 0.891,
+        "recall": 0.736,
+        "f1": 0.806,
+        "support": 212
+      },
+      "overtime": {
+        "precision": 1,
+        "recall": 0.804,
+        "f1": 0.891,
+        "support": 148
+      },
+      "unlawful_termination": {
+        "precision": 0.906,
+        "recall": 0.24,
+        "f1": 0.379,
+        "support": 121
+      },
+      "repatriation_ticket": {
+        "precision": 1,
+        "recall": 0.818,
+        "f1": 0.9,
+        "support": 88
+      }
+    },
+    "note": "Test set uses phrasing families never seen in training (held-out wording), so scores measure generalisation, not memorisation."
+  },
+  "settlement_model": {
+    "train_cases": 4800,
+    "test_cases": 1200,
+    "auc": 0.814,
+    "accuracy": 0.734,
+    "brier": 0.175,
+    "baseline_majority_accuracy": 0.548,
+    "baseline_rule_accuracy": 0.568,
+    "settle_rate_test": 0.452,
+    "calibration": [
+      {
+        "bin": "0-10%",
+        "predicted": 0.053,
+        "observed": 0.075,
+        "n": 187
+      },
+      {
+        "bin": "10-20%",
+        "predicted": 0.147,
+        "observed": 0.172,
+        "n": 151
+      },
+      {
+        "bin": "20-30%",
+        "predicted": 0.251,
+        "observed": 0.315,
+        "n": 111
+      },
+      {
+        "bin": "30-40%",
+        "predicted": 0.349,
+        "observed": 0.325,
+        "n": 120
+      },
+      {
+        "bin": "40-50%",
+        "predicted": 0.451,
+        "observed": 0.508,
+        "n": 122
+      },
+      {
+        "bin": "50-60%",
+        "predicted": 0.553,
+        "observed": 0.57,
+        "n": 107
+      },
+      {
+        "bin": "60-70%",
+        "predicted": 0.652,
+        "observed": 0.653,
+        "n": 124
+      },
+      {
+        "bin": "70-80%",
+        "predicted": 0.755,
+        "observed": 0.717,
+        "n": 127
+      },
+      {
+        "bin": "80-90%",
+        "predicted": 0.844,
+        "observed": 0.874,
+        "n": 135
+      },
+      {
+        "bin": "90-100%",
+        "predicted": 0.916,
+        "observed": 0.938,
+        "n": 16
+      }
+    ],
+    "slices": [
+      {
+        "slice": "Salary < AED 3,000",
+        "n": 167,
+        "auc": 0.811,
+        "settle_rate": 0.545
+      },
+      {
+        "slice": "Salary AED 3,000–8,000",
+        "n": 778,
+        "auc": 0.814,
+        "settle_rate": 0.461
+      },
+      {
+        "slice": "Salary > AED 8,000",
+        "n": 255,
+        "auc": 0.805,
+        "settle_rate": 0.361
+      },
+      {
+        "slice": "Construction",
+        "n": 146,
+        "auc": 0.8,
+        "settle_rate": 0.534
+      },
+      {
+        "slice": "Hospitality",
+        "n": 163,
+        "auc": 0.796,
+        "settle_rate": 0.472
+      },
+      {
+        "slice": "Claim ≤ AED 50k (MoHRE)",
+        "n": 1104,
+        "auc": 0.818,
+        "settle_rate": 0.464
+      },
+      {
+        "slice": "Claim > AED 50k (Court)",
+        "n": 96,
+        "auc": 0.737,
+        "settle_rate": 0.313
+      }
+    ],
+    "escalation": {
+      "mohre": {
+        "median_days": 59,
+        "mean_recovery": 0.678
+      },
+      "court": {
+        "median_days": 206,
+        "mean_recovery": 0.653
+      },
+      "settled_median_days": 7
+    },
+    "baseline_logreg_auc": 0.723,
+    "coefficients": [
+      {
+        "feature": "Claim size (log)",
+        "worker": -0.142,
+        "employer": -0.61
+      },
+      {
+        "feature": "Offer ratio",
+        "worker": 2.528,
+        "employer": -2.205
+      },
+      {
+        "feature": "Installment plan",
+        "worker": -0.58,
+        "employer": 0.331
+      },
+      {
+        "feature": "WPS compliance",
+        "worker": 0.005,
+        "employer": 0.634
+      },
+      {
+        "feature": "Months of unpaid wages",
+        "worker": 0.392,
+        "employer": 0.052
+      },
+      {
+        "feature": "Tenure (log yrs)",
+        "worker": 0.133,
+        "employer": 0.042
+      },
+      {
+        "feature": "Employer category 2",
+        "worker": 0.142,
+        "employer": -0.347
+      },
+      {
+        "feature": "Employer category 3",
+        "worker": -0.062,
+        "employer": -0.62
+      },
+      {
+        "feature": "Employer prior disputes (log)",
+        "worker": -0.039,
+        "employer": -0.591
+      },
+      {
+        "feature": "Terminated without notice",
+        "worker": 0.053,
+        "employer": -0.01
+      },
+      {
+        "feature": "Unlawful dismissal alleged",
+        "worker": -0.462,
+        "employer": -0.154
+      },
+      {
+        "feature": "Resigned",
+        "worker": 0.064,
+        "employer": -0.141
+      },
+      {
+        "feature": "Time since exit (log months)",
+        "worker": 0.093,
+        "employer": -0.004
+      },
+      {
+        "feature": "Monthly salary (log)",
+        "worker": 0.154,
+        "employer": 0.021
+      },
+      {
+        "feature": "Evidence strength",
+        "worker": -0.303,
+        "employer": 0.385
+      }
+    ]
+  }
+}
