@@ -407,16 +407,16 @@ function Risk({ a, next }: { a: ReturnType<typeof analyse>; next: () => void }) 
             <Gauge value={full.employer} label="Employer accepts" size={130} color="#e11d48" />
           </div>
           <div className="small">Mutual acceptance = <b style={{ color: '#0d9488', fontSize: 18 }}>{pct(full.joint)}</b></div>
-          <div className="xs dim mt8">Dual-party model: P(settle) = P(worker) × P(employer)</div>
+          <div className="xs dim mt8">Dual-party model: P(settle) = P(worker) × P(employer). Estimate from a model trained on synthetic data.</div>
         </div>
         <div className="card">
-          <h3 className="h3">If conciliation fails <span className="ai-tag">FORECAST</span></h3>
+          <h3 className="h3">If conciliation fails <span className="badge b-gold" style={{ fontSize: 9 }}>SIMULATED</span></h3>
           <div className="big">{a.escalation.days} days</div>
           <div className="small muted">expected time to resolution via {a.escalation.venue}</div>
           <hr className="sep" />
           <div className="between small"><span className="muted">Expected recovery</span><b>{pct(a.escalation.recovery)} · {aed(escAmount)}</b></div>
           <div className="between small mt8"><span className="muted">vs. amicable settlement</span><b style={{ color: '#0d9488' }}>~{ps.settledDays || 7} days</b></div>
-          <div className="xs dim mt8">Recovery accounts for partial awards and employers who never pay (low WPS compliance → lower collection).</div>
+          <div className="xs dim mt8">Durations and recovery come from simulator assumptions (partial awards, employers who never pay) — illustrative, not real MoHRE statistics.</div>
         </div>
         <div className="card">
           <h3 className="h3">Precedent search <span className="ai-tag">k-NN</span></h3>
@@ -517,7 +517,7 @@ function Decide({ c, st, a, update, log, next }: StepProps) {
       <div className="hero-banner mb12 row between wrap">
         <div>
           <div style={{ fontWeight: 700, fontSize: 15 }}>AI recommends Option {aiRec.id} — {aiRec.title}</div>
-          <div className="small muted">Ranked by the worker’s risk- and time-adjusted value: acceptance probability × payout, discounted for delay, versus the forecast escalation outcome. <b>You decide.</b></div>
+          <div className="small muted">Ranked by the worker’s risk- and time-adjusted value: acceptance probability × payout, discounted for delay, versus the forecast escalation outcome. Probabilities are model estimates (trained on synthetic data). <b>You decide.</b></div>
         </div>
         <span className="hitl-pill">● Awaiting human approval</span>
       </div>
@@ -532,7 +532,7 @@ function Decide({ c, st, a, update, log, next }: StepProps) {
             <div className="amount">{aed(o.payout)}</div>
             <div className="small muted">{o.tagline}</div>
             <div className="mt12">
-              <div className="metric"><span>Mutual acceptance (AI)</span><b style={{ color: o.pAccept >= 0.5 ? '#16a34a' : o.pAccept >= ACCEPT_LOW ? '#b7791f' : '#e11d48' }}>{pct(o.pAccept)}</b></div>
+              <div className="metric"><span>Est. mutual acceptance</span><b style={{ color: o.pAccept >= 0.5 ? '#16a34a' : o.pAccept >= ACCEPT_LOW ? '#b7791f' : '#e11d48' }}>{pct(o.pAccept)}</b></div>
               <div className="metric"><span>Cash in hand</span><b>~{o.daysToCash} days</b></div>
               <div className="metric"><span>Worker risk-adjusted value</span><b>{aed(o.workerValue)}</b></div>
               <div className="metric"><span>Employer saving vs A</span><b>{aed(o.employerSaving)}</b></div>

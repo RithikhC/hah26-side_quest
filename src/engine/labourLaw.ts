@@ -271,14 +271,14 @@ export function computeEntitlements(f: CaseFacts): EntitlementResult {
       ? `Claim ${fmtAED(total)} ≤ AED 50,000 → MoHRE may issue a binding decision if conciliation fails.`
       : `Claim ${fmtAED(total)} > AED 50,000 → if conciliation fails, refer to the Labour Court.`;
 
-  // ---- Art. 47 exposure (court may award up to 3 months' total wage for unlawful dismissal) ----
+  // ---- Art. 47 exposure (court may award up to 3 months' wage if dismissal followed a valid complaint/lawsuit) ----
   const courtExposureArt47 = f.terminationType === 'unlawful_dismissal_alleged' ? round2(3 * totalMonthly) : 0;
   if (courtExposureArt47 > 0)
-    flags.push({ level: 'risk', text: `Unlawful dismissal alleged — court may add up to ${fmtAED(courtExposureArt47)} (3 months’ wage, Art. 47). Not included in the statutory total.` });
+    flags.push({ level: 'risk', text: `Unlawful dismissal alleged — if the dismissal followed a valid complaint, a court may award up to ${fmtAED(courtExposureArt47)} (max. 3 months’ wage, Art. 47). Not included in the statutory total.` });
 
-  // ---- Limitation (Art. 54: claims not heard after 1 year from entitlement) ----
+  // ---- Limitation (Art. 54(9) as amended by Decree-Law 9/2024: 2 years from termination) ----
   const sinceExit = daysBetween(f.endDate, f.complaintDate);
-  if (sinceExit > 365) flags.push({ level: 'risk', text: `Complaint filed ${sinceExit} days after exit — limitation risk (1 year, Art. 54).` });
+  if (sinceExit > 730) flags.push({ level: 'risk', text: `Complaint filed ${sinceExit} days after termination — limitation risk (2 years, Art. 54(9) as amended 2024).` });
 
   if (total > MOHRE_THRESHOLD * 0.9 && total <= MOHRE_THRESHOLD)
     flags.push({ level: 'info', text: 'Claim is within 10% of the AED 50,000 threshold — small changes can move it to court.' });

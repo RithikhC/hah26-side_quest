@@ -18,15 +18,13 @@ AI reads the complaint, checks the payroll, computes every statutory dirham with
 
 ## 1 · Problem
 
-UAE conciliation specialists resolve workplace disputes (unpaid wages, end-of-service gratuity, notice pay, leave encashment) inside a **14-day window**. Today they:
+*Every number below is cited. Reference numbers [n] point to §6.*
 
-- read each complaint, employment contract and 12 months of **WPS** (Wage Protection System) payroll records **by hand**;
-- calculate entitlements under **Federal Decree-Law No. 33 of 2021** with spreadsheets and calculators;
-- negotiate a compromise from intuition, with no data on which offers actually settle.
+- MoHRE settled **185,793 labour disputes in Jan–Jun 2026**, which is 98.6% of registered cases. **2,481** went to court [1][2]. That averages **≈1,026 disputes a day** (our arithmetic: 185,793 ÷ 181 days).
+- For each complaint, the law gives MoHRE **14 days** to attempt an amicable settlement (Art. 54) [5]. If talks fail, MoHRE can issue a binding decision on claims **≤ AED 50,000**. Larger claims go to the Labour Court (Decree-Law 9/2024) [5][6].
+- MoHRE has opened a public consultation asking whether AI should **calculate entitlements automatically** and **propose amicable settlements reviewed by human specialists** [3][4].
 
-Our problem statement puts the volume at **185,793 disputes in H1 2026**, and notes that MoHRE opened a public consultation (Nov 2026) asking whether AI should **calculate entitlements and propose amicable settlements reviewed by human specialists**. That question has two sides: manual processing is slow, and unchecked AI rulings are risky. *(Please re-check these figures against MoHRE's official releases before you present.)*
-
-**Who hurts:** low-wage workers waiting months for wages, specialists buried in arithmetic, and the courts, which receive cases that could have settled.
+**To be clear:** MoHRE already resolves almost all disputes without court. MizanAI is not a fix for a broken system. It is a prototype of what that consultation describes: faster, consistent and auditable work inside the 14-day window, with a human making every decision. We have **not** measured time saved. That requires a pilot (see §4, "What we can and cannot claim").
 
 ## 2 · Solution
 
@@ -42,7 +40,7 @@ MizanAI is a mediator workstation with five steps:
 
 ### What's new here
 1. **Zero AI math.** Learned models never produce an AED figure. Every number comes from tested, article-cited functions.
-2. **Dual-party model.** Settlement needs *two* yeses with opposite incentives. Modelling them separately raised AUC from 0.72 to **0.81** and gives a separate driver explanation for each side.
+2. **Dual-party model.** Settlement needs *two* yeses with opposite incentives. Modelling them separately raised AUC from 0.72 to **0.81** on our synthetic test set, and gives a separate driver explanation for each side.
 3. **Worker-protective guardrails.** Unpaid wages are *protected* (never discounted). Compromises have an 80% floor unless the mediator writes a justification. Unclaimed entitlements are surfaced.
 4. **Value-optimised compromise.** Option B is the result of an optimisation (acceptance × payout × liquidity discount vs. escalation outcome), not a hard-coded percentage.
 5. **Privacy by design.** All inference runs **in the browser**. No complaint text leaves the device, and no API keys are needed.
@@ -85,12 +83,23 @@ Case history ──────┘                   │
 | **Entity extraction** | Rule-based NER for salary, dates, leave, overtime, unpaid months | Deterministic suggestions that are reconciled against official records | Demo complaints in the queue | Mismatches are shown, never auto-resolved |
 | **WPS anomaly detection** | Paid/expected ratio, robust z-score (MAD), late/partial/missed classification | Unpaid-wage evidence comes straight from payroll, not from the worker's memory | Unit tests on shortfall arithmetic | Feeds the protected wage line |
 | **Precedent search** | k-NN (k=25) over 1,500 past outcomes on dispute facts only | Grounds every recommendation in comparable cases | Visual inspection plus blending with population statistics | Escalation forecast (days, recovery %) |
-| **Decision optimiser** | Searches compromise levels 80–95% to maximise the worker's risk- and time-adjusted value | Replaces a fixed 88% guess with a case-specific optimum | Unit tests: protected wages untouched, floor respected, ranking valid | Example: demo case recommends B at 86%, acceptance 65% vs 19% for full payout |
+| **Decision optimiser** | Searches compromise levels 80–95% to maximise the worker's risk- and time-adjusted value | Replaces a fixed 88% guess with a case-specific optimum | Unit tests: protected wages untouched, floor respected, ranking valid | *Illustrative:* on the fictional demo case it recommends B at 86% (est. acceptance 65% vs 19% for full payout) |
 | **Legal engine** | Pure functions for Articles 13, 19, 22, 29, 43, 47, 51 and 54 | Arithmetic must be exact and auditable | **20 Vitest unit tests** with hand-calculated cases | All pass (`npm test`) |
 
 Full metrics are in [`ml/metrics.json`](ml/metrics.json) and on the **Model card & tests** page of the app.
 
-**Legal assumptions (configurable, to validate with MoHRE legal):** daily wage = monthly ÷ 30; gratuity and leave on basic wage; notice pay and unpaid wages on total wage; overtime = hourly basic × 1.25 (normal days); gratuity capped at 24 × basic; claims > 1 year after exit flagged for limitation; Art. 54 threshold of AED 50,000 as amended by Federal Decree-Law No. 9 of 2024.
+**Legal assumptions (configurable, to validate with MoHRE legal):** daily wage = monthly ÷ 30; gratuity and leave on basic wage; notice pay and unpaid wages on total wage; overtime = hourly basic × 1.25 (normal days); gratuity capped at 24 × basic; claims > 2 years after termination flagged for limitation (Art. 54(9) as amended 2024 [6]); Art. 54 threshold of AED 50,000 as amended by Federal Decree-Law No. 9 of 2024.
+
+**All model metrics above are measured on held-out _synthetic_ data.** They show the pipeline works end to end. They are not a claim about real-world accuracy.
+
+### What we can and cannot claim
+| ✓ Verifiable today | ? Needs a pilot to measure |
+|---|---|
+| Every AED line cites its article and follows published rules [5]–[9] | Minutes per case vs. today's baseline |
+| 20/20 legal-engine unit tests pass | Calculation discrepancies vs. specialists |
+| Earned wages are never discounted (enforced and tested) | First-proposal acceptance rate |
+| No settlement without a named human approval and an audit trail | Days from complaint to payment |
+| All AI runs in the browser; no complaint text is sent to a server | Arabic intake accuracy on real complaints |
 
 **Limitations:** the models are trained on a documented **synthetic simulator** ([`ml/generate.ts`](ml/generate.ts)) because real complaint files are confidential. The metrics show the pipeline works end to end. Real-world accuracy must be re-measured on anonymised MoHRE records in a pilot. Protected attributes (nationality, gender, religion) are never used as features.
 
@@ -118,12 +127,36 @@ The trained models ship in `src/models/`, so `npm run ml` is optional.
 1. **Queue:** 8 complaints, AI-triaged by SLA urgency, worker vulnerability and escalation risk.
 2. Open **Arjun Menon vs Falcon Ridge** → **AI intake**: highlighted entities and classifier evidence, reconciliation table, and a worker-protection alert for leave encashment.
 3. **Entitlements:** AED 39,226 line by line with articles, WPS heat-strip (Sep partial, Oct missed), MoHRE jurisdiction gate.
-4. **Risk:** worker 99% / employer 19% at full payout → only 19% mutual. Driver explanation, frontier chart, similar cases.
-5. **Decide:** AI recommends **B (86%, AED 33,765, 65% acceptance, cash in ~7 days vs ~74 days)**. Tick review → Approve.
+4. **Risk:** at full payout the model estimates worker 99% / employer 19% acceptance, so only 19% mutual *(illustrative: model trained on simulated data)*. Driver explanation, frontier chart, similar cases.
+5. **Decide:** AI recommends **B (86%, AED 33,765, est. 65% acceptance)**. Tick review → Approve.
 6. **Settlement:** bilingual agreement, Arabic worker notice, audit trail with SHA-256 seal. Print to PDF.
-7. Show the Arabic case **Mohammed Rafiq** (claims detected from Arabic text, gratuity flagged as unclaimed) and the **Model card**.
+7. Show the Arabic case **Mohammed Rafiq** (claims detected from Arabic text, gratuity flagged as unclaimed), then the **Model card** and **Sources & numbers** pages.
 
-## 6 · Datasets, models & libraries (credits)
+## 6 · Sources, datasets, models & libraries
+
+### References
+1. Gulf News — [UAE resolves 99% of labour disputes without courts in H1 2026](https://gulfnews.com/uae/how-99-of-uae-labour-disputes-settled-without-court-1.500631337): 185,793 settled, 98.6%, 2,481 to courts
+2. Emirates 24|7 — [MoHRE resolves 98.6% of UAE labour disputes amicably in first half of 2026](https://www.emirates247.com/uae/uaes-mohre-resolves-986-of-labour-disputes-amicably-in-first-half-of-2026/4256)
+3. Gulf News — [Could AI help resolve your labour complaint faster? UAE seeks public feedback](https://gulfnews.com/uae/government/uae-plans-to-use-ai-to-speed-up-labour-complaint-resolution-1.500760213)
+4. MoHRE eConsultation — [Labor Complaints](https://mohre.gov.ae/en/digital-participation/econsultation-and-decision/details?id=3699)
+5. u.ae — [Resolving labour disputes](https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/labour-dispute): 14-day window, AED 50,000 MoHRE decisions
+6. Clyde & Co — [Significant amendments to the UAE Labour Law: Articles 54 and 60](https://www.clydeco.com/en/insights/2024/09/significant-amendments-to-the-uae-labour-law): Decree-Law 9/2024, AED 50k threshold, 2-year limitation
+7. UAE Government — [End of service benefits for workers in the private sector](https://beta.government.ae/information-and-services/jobs/end-of-service-benefits-for-employees-in-the-private-sector): gratuity 21/30 days, 2-year cap
+8. u.ae — [Terminating employment contracts](https://u.ae/en/information-and-services/jobs/employment-in-the-private-sector/job-offers-and-work-permits-and-contracts/terminating-employment-contracts): notice rules, Art. 47 cap of 3 months' wage
+9. Federal Decree-Law No. 33 of 2021 on the Regulation of Labour Relations: Arts. 13, 19, 22, 29, 43, 47, 51, 54
+10. This repository: synthetic datasets and evaluation in `data/`, `ml/generate.ts`, `ml/train.ts`, `ml/metrics.json`
+
+### How to read our numbers
+| Type | Numbers |
+|---|---|
+| **Cited** | 185,793 · 98.6% · 2,481 [1][2] · 14 days [5] · AED 50,000 · 2-year limitation [6] · gratuity 21/30 days, 2-year cap [7] · Art. 47 max 3 months [8] |
+| **Derived** | ≈1,026 disputes/day = 185,793 ÷ 181 days |
+| **Measured** | 20/20 unit tests (real code) · AUC 0.814, accuracy 73.4%, F1 0.797, etc. (on **synthetic** held-out data) [10] |
+| **Assumption / illustrative** | daily wage = monthly ÷ 30; demo-case acceptance (19% / 65% / 34%); escalation times and recovery rates; everything on the Insights page (simulator parameters, not real UAE statistics) |
+
+The full register is also in the app under **Sources & numbers** (`src/data/sources.ts`).
+
+### Datasets, models & libraries
 
 - **Datasets:** synthetic, generated by [`ml/generate.ts`](ml/generate.ts) (seeded and reproducible): `data/historical_cases.csv` (6,000 conciliation outcomes) and `data/complaints.jsonl` (3,500 EN/AR complaints). No real personal data is used.
 - **Legal sources:** UAE Federal Decree-Law No. 33 of 2021 on the Regulation of Labour Relations and its Executive Regulations (Cabinet Resolution No. 1 of 2022); Federal Decree-Law No. 9 of 2024 (Art. 54 amendment). Public information on the UAE Wage Protection System.

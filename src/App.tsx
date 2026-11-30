@@ -8,6 +8,7 @@ import Workspace from './components/Workspace';
 import ModelCard from './components/ModelCard';
 import HowItWorks from './components/HowItWorks';
 import Insights from './components/Insights';
+import Sources from './components/Sources';
 import { CASES } from './data/cases';
 
 function useHash() {
@@ -82,6 +83,7 @@ export default function App() {
         <div className="nav-sec">Trust</div>
         <Nav to="#/model" icon="◎" label="Model card & tests" active={page === 'model'} />
         <Nav to="#/how" icon="⌘" label="How it works" active={page === 'how'} />
+        <Nav to="#/sources" icon="§" label="Sources & numbers" active={page === 'sources'} />
         <div className="side-foot">
           <div className="hitl-pill">● Human-in-the-loop</div>
           <div className="mt8">AI proposes · mediator decides. {approved} settlement{approved === 1 ? '' : 's'} approved this session.</div>
@@ -97,6 +99,7 @@ export default function App() {
         {page === 'insights' && <Insights />}
         {page === 'model' && <ModelCard />}
         {page === 'how' && <HowItWorks />}
+        {page === 'sources' && <Sources />}
       </main>
     </div>
   );

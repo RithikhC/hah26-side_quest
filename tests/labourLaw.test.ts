@@ -82,9 +82,9 @@ describe('Art. 54 — jurisdiction & limitation', () => {
   it('flags Art. 47 exposure for alleged unlawful dismissal', () => {
     expect(computeEntitlements({ ...base, terminationType: 'unlawful_dismissal_alleged' }).courtExposureArt47).toBe(3 * 4500);
   });
-  it('flags limitation risk after one year', () => {
-    const r = computeEntitlements({ ...base, complaintDate: '2024-03-01' });
-    expect(r.flags.some((f) => f.text.includes('limitation'))).toBe(true);
+  it('flags limitation risk only after two years (Art. 54(9) as amended 2024)', () => {
+    expect(computeEntitlements({ ...base, complaintDate: '2024-03-01' }).flags.some((f) => f.text.includes('limitation'))).toBe(false);
+    expect(computeEntitlements({ ...base, complaintDate: '2025-03-01' }).flags.some((f) => f.text.includes('limitation'))).toBe(true);
   });
 });
 

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+﻿import React, { useMemo } from 'react';
 import bank from '../models/case_bank.json';
 import { Bars, Kpi, aed, pct } from './ui';
 
@@ -38,25 +38,26 @@ export default function Insights() {
       <div className="topbar">
         <div>
           <h1 className="h1">Insights — the data behind the decisions</h1>
-          <p className="sub">Aggregated patterns from {B.length.toLocaleString()} historical conciliation outcomes (synthetic). This is what turns raw records into the policy levers a MoHRE manager can act on.</p>
+          <p className="sub">The analytics layer a MoHRE manager would use: patterns across {B.length.toLocaleString()} past conciliation outcomes.</p>
         </div>
       </div>
+      <div className="flag warn mb12"><span>⚠</span><span><b>Simulated data.</b> These numbers come from our synthetic generator (<span className="mono">ml/generate.ts</span>), whose behaviour is set by our own assumptions. They show what the insight layer does — they are <b>not</b> real UAE statistics. With real anonymised records the same page would show real patterns.</span></div>
       <div className="grid g4">
-        <Kpi label="Amicable settlement rate" value={pct(d.settleRate)} note="historical baseline" color="#0d9488" />
-        <Kpi label="Median days · settled" value={d.daysSettled} note="from complaint to payment" color="#16a34a" />
-        <Kpi label="Median days · escalated" value={`${d.daysMohre} / ${d.daysCourt}`} note="MoHRE decision / Labour Court" color="#e11d48" />
-        <Kpi label="Avg. value lost when escalated" value={aed(d.lostValue)} note="per worker: partial awards + non-payment" color="#b7791f" />
+        <Kpi label="Amicable settlement rate" value={pct(d.settleRate)} note="simulated" color="#0d9488" />
+        <Kpi label="Median days · settled" value={d.daysSettled} note="simulated" color="#16a34a" />
+        <Kpi label="Median days · escalated" value={`${d.daysMohre} / ${d.daysCourt}`} note="simulated · MoHRE decision / court" color="#e11d48" />
+        <Kpi label="Avg. value lost when escalated" value={aed(d.lostValue)} note="simulated assumption" color="#b7791f" />
       </div>
 
       <div className="grid g2 mt16">
         <div className="card">
           <h2 className="h2">Settlement rate by offer level</h2>
-          <div className="xs muted mb12">Insight: acceptance peaks at {d.byOffer.reduce((m, b) => (b.value > m.value ? b : m)).label} — not at 100%. Full demands are often refused by employers, low-balls by workers. This is why Option B exists.</div>
+          <div className="xs muted mb12">In the simulated data, acceptance peaks at {d.byOffer.reduce((m, b) => (b.value > m.value ? b : m)).label}, not at 100% — the pattern Option B is designed for. Real data would confirm or refute it.</div>
           <Bars fmt={(v) => pct(v)} max={1} data={d.byOffer.map((b) => ({ label: `${b.label} (n=${b.n})`, value: b.value, color: b.value === Math.max(...d.byOffer.map((x) => x.value)) ? '#0d9488' : '#94a3b8' }))} />
         </div>
         <div className="card">
           <h2 className="h2">Employer behaviour predicts outcomes</h2>
-          <div className="xs muted mb12">Insight: payroll discipline (WPS) and MoHRE classification are strong early signals — candidates for proactive inspection before disputes are even filed.</div>
+          <div className="xs muted mb12">In the simulated data, payroll discipline (WPS) and employer classification are strong signals. If real data shows the same, they could guide proactive inspection.</div>
           <Bars fmt={(v) => pct(v)} max={1} data={[...d.wpsBands.map((g) => ({ label: `${g.k} — settle`, value: g.settle, color: '#0d9488' })), ...d.cats.map((g) => ({ label: `${g.k} — settle`, value: g.settle, color: '#7c3aed' }))]} />
           <div className="xs dim mt8">When escalated, workers of low-WPS employers recover only {pct(d.wpsBands.find((g) => g.k.startsWith('WPS <'))?.recov ?? 0)} of their entitlement vs {pct(d.wpsBands.find((g) => g.k.startsWith('WPS ≥'))?.recov ?? 0)} for compliant employers.</div>
         </div>

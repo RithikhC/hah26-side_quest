@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { CASES } from '../data/cases';
 import { liveCase, type CaseState } from '../state';
 import { analyse, buildOptions } from '../engine/options';
@@ -31,10 +31,6 @@ export default function Dashboard({ state }: { state: Record<string, CaseState> 
   const claimMix: Record<string, number> = {};
   rows.forEach((r) => r.claims.forEach((l) => (claimMix[l] = (claimMix[l] ?? 0) + 1)));
 
-  // impact estimator
-  const [vol, setVol] = useState(185793);
-  const manualMin = 95, aiMin = 25;
-  const hoursSaved = (vol * (manualMin - aiMin)) / 60;
 
   return (
     <div className="fade">
@@ -49,7 +45,7 @@ export default function Dashboard({ state }: { state: Record<string, CaseState> 
       <div className="grid g4">
         <Kpi label="Open complaints" value={rows.length} note={`${mohre} within MoHRE binding limit · ${rows.length - mohre} court-bound`} />
         <Kpi label="AED at stake" value={aed(atStake)} note="Computed by the deterministic engine" color="#b7791f" />
-        <Kpi label="Avg. settlement likelihood" value={pct(avgP)} note="Best-ranked option per case (AI)" color="#0d9488" />
+        <Kpi label="Avg. settlement likelihood" value={pct(avgP)} note="Model estimate · trained on synthetic data" color="#0d9488" />
         <Kpi label="SLA breach risk" value={rows.filter((r) => r.a.slaDaysLeft <= 3).length} note="Cases with ≤ 3 days left of 14" color="#e11d48" />
       </div>
 
@@ -91,15 +87,14 @@ export default function Dashboard({ state }: { state: Record<string, CaseState> 
           <Bars data={Object.entries(claimMix).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: CLAIM_LABEL_NAMES[k as keyof typeof CLAIM_LABEL_NAMES].en, value: v }))} />
         </div>
         <div className="card">
-          <h3 className="h3">National impact estimator</h3>
-          <div className="small muted">Disputes handled per half-year (MoHRE, H1 2026 figure from our problem statement — editable):</div>
-          <input className="inp mt8" type="number" value={vol} onChange={(e) => setVol(+e.target.value || 0)} style={{ maxWidth: 200 }} />
-          <div className="grid g3 mt12">
-            <div><div className="big" style={{ color: '#0d9488' }}>{Math.round(hoursSaved).toLocaleString()}</div><div className="xs muted">specialist hours saved</div></div>
-            <div><div className="big" style={{ color: '#b7791f' }}>{Math.round(hoursSaved / 800).toLocaleString()}</div><div className="xs muted">full-time specialists freed (FTE)</div></div>
-            <div><div className="big" style={{ color: '#7c3aed' }}>~{Math.round(vol * 0.12).toLocaleString()}</div><div className="xs muted">extra amicable settlements if acceptance rises 12 pts</div></div>
+          <h3 className="h3">Context — published figures</h3>
+          <div className="grid g3">
+            <div><div className="big" style={{ color: '#0d9488' }}>185,793</div><div className="xs muted">disputes settled by MoHRE, Jan–Jun 2026 (98.6%) <span className="badge b-green" style={{ fontSize: 9 }}>[1]</span></div></div>
+            <div><div className="big" style={{ color: '#b7791f' }}>≈1,026</div><div className="xs muted">per day on average (185,793 ÷ 181 days) <span className="badge b-blue" style={{ fontSize: 9 }}>derived</span></div></div>
+            <div><div className="big" style={{ color: '#7c3aed' }}>14 days</div><div className="xs muted">legal window to attempt amicable settlement (Art. 54) <span className="badge b-green" style={{ fontSize: 9 }}>[5]</span></div></div>
           </div>
-          <div className="xs dim mt12">Assumptions (stated, not measured): manual review & calculation ≈ {manualMin} min/case, AI-assisted review ≈ {aiMin} min/case, ≈800 working hours per FTE per half-year. The +12 pt acceptance lift is a target to validate in a pilot.</div>
+          <div className="small muted mt12">MoHRE is consulting the public on AI that calculates entitlements and proposes settlements reviewed by specialists [3]. We have <b>not</b> measured time saved — a pilot would measure minutes per case, first-proposal acceptance and days to payment against today’s baseline.</div>
+          <a className="xs" href="#/sources">See all sources & how each number is justified →</a>
         </div>
       </div>
     </div>

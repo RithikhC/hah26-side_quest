@@ -21,7 +21,7 @@ export const ENGINE_TESTS = [
   'Unpaid wages: final partial month pro-rated',
   'Jurisdiction: ≤ AED 50,000 → MoHRE, > 50,000 → Court (Art. 54)',
   'Art. 47 exposure flagged for alleged unlawful dismissal',
-  'Limitation flag after 1 year',
+  'Limitation flag after 2 years (Art. 54(9), 2024)',
   'Option B never discounts protected wages',
   'Option B respects the 80% negotiable floor',
   'Options are ranked and exactly one is AI-recommended',
@@ -53,14 +53,14 @@ export default function ModelCard() {
       <div className="topbar">
         <div>
           <h1 className="h1">Model card & test report</h1>
-          <p className="sub">What the AI does, why, and how we tested it. All numbers below are produced by <span className="mono">npm run ml</span> on held-out data.</p>
+          <p className="sub">What the AI does, why, and how we tested it. Metrics are produced by <span className="mono">npm run ml</span> on held-out <b>synthetic</b> data — they show the pipeline works, not real-world accuracy.</p>
         </div>
       </div>
 
       <div className="grid g4">
-        <Kpi label="Settlement model AUC" value={s.auc.toFixed(3)} note={`vs ${s.baseline_logreg_auc} single logistic regression`} color="#0d9488" />
+        <Kpi label="Settlement model AUC" value={s.auc.toFixed(3)} note={`synthetic test set · single LR ${s.baseline_logreg_auc}`} color="#0d9488" />
         <Kpi label="Settlement accuracy" value={pct(s.accuracy, 1)} note={`rule-of-thumb ${pct(s.baseline_rule_accuracy, 1)} · majority ${pct(s.baseline_majority_accuracy, 1)}`} color="#16a34a" />
-        <Kpi label="Claim classifier micro-F1" value={c.micro_f1.toFixed(3)} note={`on unseen wordings · EN ${c.f1_english} · AR ${c.f1_arabic}`} color="#7c3aed" />
+        <Kpi label="Claim classifier micro-F1" value={c.micro_f1.toFixed(3)} note={`synthetic, unseen wordings · EN ${c.f1_english} · AR ${c.f1_arabic}`} color="#7c3aed" />
         <Kpi label="Engine unit tests" value={`${ENGINE_TESTS.length} ✓`} note="Hand-calculated legal cases (Vitest)" color="#b7791f" />
       </div>
 
