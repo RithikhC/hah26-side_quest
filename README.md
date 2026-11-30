@@ -122,7 +122,7 @@ npm run dev          # → http://localhost:5173
 | `npm run build` | Type-checks and builds the static site into `dist/` |
 | `npm run preview` | Serves the production build |
 | `npm run demo:video` | Re-records the captioned demo video from the running app (needs `npm run dev` and ffmpeg) |
-| `npm run deck:pptx` | Rebuilds the editable PowerPoint deck |
+| `npm run deck:pptx` | Rebuilds the editable PowerPoint deck (8 slides; the PDF is exported from it) |
 
 The trained models ship in `src/models/`, so `npm run ml` is optional.
 
@@ -193,7 +193,7 @@ All models are trained from scratch in TypeScript by us (`npm run ml`). There ar
 ├── ml/             data generator, training & evaluation scripts, metrics.json
 ├── data/           synthetic datasets (CSV / JSONL)
 ├── tests/          Vitest unit tests for the legal engine & guardrails
-├── pitch/          pitch deck (PDF, PPTX, HTML source, PPTX generator)
+├── pitch/          pitch deck: PPTX (source), PDF (exported from it), generator script
 ├── demo/           captioned demo video (MP4)
 ├── scripts/        demo-video recorder
 └── docs/           screenshots
