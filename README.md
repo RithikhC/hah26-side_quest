@@ -7,7 +7,8 @@ AI reads the complaint, checks the payroll, computes every statutory dirham with
 |---|---|
 | **Live demo** | **https://rithikhc.github.io/hah26-side_quest/** |
 | **Track** | **04 · Future of Work** — internal tools, workflow automation and collaboration technology |
-| **Pitch deck** | [`/pitch/MizanAI_Pitch_Deck.pdf`](pitch/MizanAI_Pitch_Deck.pdf) |
+| **Pitch deck** | [`/pitch/MizanAI_Pitch_Deck.pdf`](pitch/MizanAI_Pitch_Deck.pdf) · editable [`.pptx`](pitch/MizanAI_Pitch_Deck.pptx) |
+| **Demo video** | [`/demo/MizanAI_Demo.mp4`](demo/MizanAI_Demo.mp4): 1:54, captioned walkthrough of the real app |
 | **Demo case** | [`#/case/MZ-2026-04172`](https://rithikhc.github.io/hah26-side_quest/#/case/MZ-2026-04172) — 5 steps, about 2 minutes |
 
 > ⚠️ Prototype. **All people, employers, cases and training data are synthetic.** MizanAI is not affiliated with MoHRE and does not produce official documents.
@@ -120,6 +121,8 @@ npm run dev          # → http://localhost:5173
 | `npm run ml` | Regenerates the synthetic datasets and retrains/evaluates both models (~2 min) → `src/models/*.json`, `ml/metrics.json` |
 | `npm run build` | Type-checks and builds the static site into `dist/` |
 | `npm run preview` | Serves the production build |
+| `npm run demo:video` | Re-records the captioned demo video from the running app (needs `npm run dev` and ffmpeg) |
+| `npm run deck:pptx` | Rebuilds the editable PowerPoint deck |
 
 The trained models ship in `src/models/`, so `npm run ml` is optional.
 
@@ -190,6 +193,8 @@ All models are trained from scratch in TypeScript by us (`npm run ml`). There ar
 ├── ml/             data generator, training & evaluation scripts, metrics.json
 ├── data/           synthetic datasets (CSV / JSONL)
 ├── tests/          Vitest unit tests for the legal engine & guardrails
-├── pitch/          pitch deck (PDF + HTML source)
+├── pitch/          pitch deck (PDF, PPTX, HTML source, PPTX generator)
+├── demo/           captioned demo video (MP4)
+├── scripts/        demo-video recorder
 └── docs/           screenshots
 ```

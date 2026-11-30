@@ -11,7 +11,9 @@
     "generate": "tsx ml/generate.ts",
     "train": "tsx ml/train.ts",
     "ml": "tsx ml/generate.ts && tsx ml/train.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "demo:video": "node scripts/record-demo.mjs",
+    "deck:pptx": "node pitch/build-pptx.cjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -22,6 +24,8 @@
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
+    "playwright-core": "^1.49.1",
+    "pptxgenjs": "^3.12.0",
     "tsx": "^4.16.2",
     "typescript": "^5.5.4",
     "vite": "^5.4.0",

@@ -6,6 +6,6 @@ export default defineConfig({
   plugins: [react()],
   base: './',
   build: { chunkSizeWarningLimit: 900 },
-  server: { watch: { ignored: ['**/docs/**', '**/pitch/**', '**/data/**', '**/ml/**', '**/dist/**'] } },
+  server: { watch: { ignored: ['**/docs/**', '**/pitch/**', '**/data/**', '**/ml/**', '**/dist/**', '**/demo/**', '**/scripts/**'] } },
   test: { environment: 'node', include: ['tests/**/*.test.ts'] },
 } as any);
