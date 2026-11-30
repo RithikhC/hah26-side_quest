@@ -135,10 +135,10 @@ The trained models ship in `src/models/`, so `npm run ml` is optional.
 
 | Member | Role |
 |---|---|
-| _Name_ | _e.g. Team lead · product & pitch_ |
-| _Name_ | _e.g. ML & data_ |
-| _Name_ | _e.g. Frontend & UX_ |
-| _Name_ | _e.g. Legal research & testing_ |
+| Rithikh Chandran | Team lead · product & pitch |
+| Tejaswini Rammohan | ML & data |
+| Chrislyn Ann | Frontend & UX |
+| Hania Faizal | Legal research & testing |
 
 ## 8 · Repository layout
 
