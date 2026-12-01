@@ -13,7 +13,7 @@
     "ml": "tsx ml/generate.ts && tsx ml/train.ts",
     "test": "vitest run",
     "demo:video": "node scripts/record-demo.mjs",
-    "deck:pptx": "node pitch/build-pptx.cjs"
+    "deck:pptx": "node pitch/build-pptx.cjs && powershell -NoProfile -ExecutionPolicy Bypass -File pitch/animate-pptx.ps1"
   },
   "dependencies": {
     "react": "^18.3.1",
